@@ -17,7 +17,7 @@ const server = createServer(async (req, res) => {
     if (routes.has(path)) return await routes.get(path)(req, res);
     if (path.startsWith('/api/')) return jsonResponse(res, { error: 'Not found.' }, 404);
     if (!['GET', 'HEAD'].includes(req.method)) return jsonResponse(res, { error: 'Method not allowed.' }, 405);
-    const mapping = { '/': 'index.html', '/index.html': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css' };
+    const mapping = { '/': 'index.html', '/index.html': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css', '/crew': 'crew.html', '/crew.html': 'crew.html', '/crew.js': 'crew.js', '/crew.css': 'crew.css' };
     let file = mapping[path];
     if (!file && /^\/assets\/(art|fonts)\//.test(path)) file = path.slice('/assets/'.length);
     if (!file) return jsonResponse(res, { error: 'Not found.' }, 404);

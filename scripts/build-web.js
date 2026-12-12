@@ -12,7 +12,7 @@ for (let n = 1; n <= LAST_EPISODE; n++) {
 rmSync(output, { recursive: true, force: true });
 mkdirSync(resolve(output, 'assets'), { recursive: true });
 // Allowlisted UI files only: no source, JSON catalogs, .env files, or dependencies.
-for (const file of ['index.html', 'app.js', 'style.css']) cpSync(resolve(root, 'web', file), resolve(output, file));
+for (const file of ['index.html', 'app.js', 'style.css', 'crew.html', 'crew.js', 'crew.css']) cpSync(resolve(root, 'web', file), resolve(output, file));
 for (const folder of ['art', 'fonts']) cpSync(resolve(root, 'web', folder), resolve(output, 'assets', folder), { recursive: true });
 const html = readFileSync(resolve(output, 'index.html'), 'utf8');
 if (!html.includes('All 1,156 episode summaries are onboard')) throw new Error('Unexpected frontend build.');
