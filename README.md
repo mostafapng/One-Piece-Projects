@@ -25,6 +25,7 @@ All episode summaries, movie summaries, and the local question helper work **wit
 
 ## What is included
 
+- A **Crew Builder** game at `/crew.html`: recruit 56 characters into 9 roles (Captain, Fighter, Navigator, Cook, Doctor, Sniper, Shipwright, Musician, Archaeologist), see your crew's combined bounty, then battle a randomly assembled rival crew role by role. Includes rotating motivational One Piece quotes. Runs entirely in the browser.
 - **All 1,156 bundled episode summaries**, available without an external episode service.
 - Original English notes for episodes 1–3; English translations/adaptations of Spanish source synopses for 4–1156, with the Spanish originals available for reference.
 - A **watched-episode limit** checked on the server for every recap/chat request.

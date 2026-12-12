@@ -4,3 +4,4 @@
 .recap .translation-note{font-family:system-ui,sans-serif;font-size:10px;line-height:1.7;color:#887b63;margin:18px 0 12px}.original-synopsis{border:1px solid #e3d5b6;padding:12px 14px;margin:12px 0 16px;background:#f7eedc}.original-synopsis summary{font-size:11px;color:#7b6745;cursor:pointer;line-height:1.6}.original-synopsis p{font-size:16px;margin:16px 0 0;color:#777260}
 
 .ai-settings{border:1px solid var(--line);padding:14px 18px;margin:0 0 22px;background:#fff8e8}.ai-settings summary{font-family:Fell,serif;font-size:16px;cursor:pointer;color:#7b6745}.ai-settings label{margin-top:15px}.ai-settings input{max-width:460px}.ai-settings p{font-size:11px;line-height:1.7;color:var(--muted);margin:10px 0 0}
+.crew-link{color:var(--gold);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.4px;border:1px solid var(--gold);border-radius:999px;padding:7px 14px;margin-right:14px;white-space:nowrap}.crew-link:hover{background:#e7b96322}

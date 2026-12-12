@@ -22,7 +22,7 @@ test('Vercel build publishes only frontend assets; server catalogs and environme
   const result = spawnSync(process.execPath, ['scripts/build-web.js'], { cwd: new URL('../', import.meta.url), encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   const output = new URL('../public/', import.meta.url);
-  assert.deepEqual(readdirSync(output).sort(), ['app.js', 'assets', 'index.html', 'style.css']);
+  assert.deepEqual(readdirSync(output).sort(), ['app.js', 'assets', 'crew.css', 'crew.html', 'crew.js', 'index.html', 'style.css']);
   for (const forbidden of ['data', 'episodes.json', 'movies.json', '.env', 'api', 'src', 'vendor', 'node_modules']) {
     assert.equal(existsSync(new URL(forbidden, output)), false, forbidden);
   }
