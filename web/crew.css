@@ -184,3 +184,30 @@ footer svg{height:18px;width:18px}
   footer{flex-direction:column;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Draft wheel */
+.spinner{position:sticky;top:16px;text-align:center;background:radial-gradient(circle at 50% 0,#fff6e2,#fffaf0 60%)}
+.spin-role{font-family:Fell,Georgia,serif;font-size:22px;margin-bottom:14px}
+.reel-frame{background:var(--deep);border-radius:6px;padding:10px;box-shadow:inset 0 0 0 3px var(--gold),0 6px 18px #0b202e40;max-width:520px;margin:0 auto}
+.reel{background:var(--poster);border-radius:3px;padding:18px 12px;font-family:Pirata,Georgia,serif;font-size:clamp(24px,3.4vw,36px);line-height:1.1;color:#3a2516;min-height:78px;display:grid;place-items:center;overflow:hidden}
+.reel.rolling{animation:shake .12s linear infinite;color:var(--red)}
+@keyframes shake{0%{transform:translateY(-3px)}50%{transform:translateY(3px)}100%{transform:translateY(-3px)}}
+.spin-btn{margin:18px auto 8px;font-size:20px;padding:14px 46px;border-radius:999px;font-family:Pirata,Georgia,serif;letter-spacing:1px}
+.hint.center{text-align:center}
+.options{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.options li{animation:drop .4s ease-out backwards}
+.options li:nth-child(2){animation-delay:.1s}.options li:nth-child(3){animation-delay:.2s}
+.options .poster{padding:14px 10px}
+.options .badge{width:70px;height:70px;font-size:30px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.tag{font-size:10.5px;font-weight:650;border-radius:999px;padding:2px 8px;background:#fffaf0;border:1px solid #c9ad74;color:#5a4428}
+.tag.fit{background:#2f6b47;border-color:#2f6b47;color:#fff}
+.tag.off{background:#efe3c8;color:#8b6c3c}
+.tag.haki{background:#2a2a35;border-color:#2a2a35;color:var(--gold)}
+.tag.fruit{background:#5b3a86;border-color:#5b3a86;color:#fff}
+.recruit{margin-top:6px;font-size:12px;font-weight:750;color:#fff;background:var(--red);border-radius:3px;padding:6px 10px;width:100%}
+.slot:disabled{cursor:default;opacity:1}
+.slot:disabled:not(.filled){opacity:.55}
+.remove:disabled{opacity:.25}
+@media (max-width:900px){.spinner{position:static;order:-1}}
+@media (max-width:600px){.options{grid-template-columns:1fr}.options .poster{flex-direction:column}}

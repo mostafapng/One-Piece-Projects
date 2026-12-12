@@ -12,32 +12,35 @@
   <header><div class="header-inner"><a class="brand" href="/" aria-label="Log Pose home"><svg aria-hidden="true"><use href="/assets/art/symbols.svg#skull"/></svg><span>Log Pose<small>A ONE PIECE COMPANION</small></span></a><nav class="site-nav" aria-label="Site"><a href="/">Episode Log</a><a href="/crew.html" aria-current="page">Crew Builder</a></nav></div></header>
 
   <section class="hero" aria-labelledby="hero-title"><div class="hero-inner">
-    <div><p class="eyebrow">EVERY CAPTAIN NEEDS A CREW</p><h1 id="hero-title">Assemble your<br><em>dream crew.</em></h1><p class="hero-text">Recruit pirates, Marines and legends from across the seas. Give each one a role, watch your combined bounty climb, then set sail against a rival crew pulled together at random. Can your crew take them?</p>
-      <ol class="steps"><li><strong>1</strong>Pick a role on your ship</li><li><strong>2</strong>Recruit someone for it</li><li><strong>3</strong>Set sail and fight</li></ol></div>
+    <div><p class="eyebrow">EVERY CAPTAIN NEEDS A CREW</p><h1 id="hero-title">Assemble your<br><em>dream crew.</em></h1><p class="hero-text">Spin the draft wheel for every role, from Captain and Navigator to Conqueror’s Haki and Devil Fruit User. Each spin offers 3 random pirates, Marines or legends: keep one. Watch your combined bounty climb, then battle a rival crew drafted at random.</p>
+      <ol class="steps"><li><strong>1</strong>Spin for each role</li><li><strong>2</strong>Keep 1 of 3 pirates</li><li><strong>3</strong>Set sail and fight</li></ol></div>
     <figure class="quote-card" aria-live="polite"><svg class="quote-hat" aria-hidden="true"><use href="/assets/art/symbols.svg#hat"/></svg><p class="eyebrow">WORDS FROM THE GRAND LINE</p><blockquote id="quote-text"></blockquote><figcaption id="quote-who"></figcaption><button id="quote-next" class="ghost" type="button">Another quote ↻</button></figure>
   </div><div class="wave-line" aria-hidden="true"></div></section>
 
   <main id="main">
     <section id="builder" aria-labelledby="builder-title">
-      <div class="section-intro"><div><p class="eyebrow">STEP ONE</p><h2 id="builder-title">Build your crew</h2></div><p class="spoiler-note">Heads up: bounties are the latest known values and may spoil recent arcs.</p></div>
+      <div class="section-intro"><div><p class="eyebrow">STEP ONE</p><h2 id="builder-title">Spin your crew</h2></div><p class="spoiler-note">Heads up: bounties are the latest known values and may spoil recent arcs.</p></div>
       <div class="builder-grid">
         <section class="ship card" aria-labelledby="ship-title">
           <h3 id="ship-title" class="sr-only">Your ship</h3>
           <label for="crew-name" class="label">YOUR CREW’S NAME</label>
           <input id="crew-name" type="text" maxlength="40" value="Straw Dream Pirates" autocomplete="off">
           <div class="bounty-box"><span class="label">COMBINED BOUNTY</span><strong id="crew-bounty">฿0</strong><span id="crew-count">0 of 9 roles filled</span></div>
-          <p class="hint" id="slot-hint">Choose a role below, then click a pirate in the roster.</p>
+          <p class="hint">Click an empty role to spin for it next. ★ = fits the role.</p>
           <ul id="slots" class="slots"></ul>
           <div id="bonds" class="bonds" aria-live="polite"></div>
-          <div class="ship-actions"><button id="random-fill" class="ghost" type="button">Fill empty roles randomly</button><button id="clear-crew" class="ghost" type="button">Clear crew</button></div>
+          <div class="ship-actions"><button id="quick-draft" class="ghost" type="button">Quick draft the rest</button><button id="clear-crew" class="ghost" type="button">Start over</button></div>
           <button id="set-sail" class="primary wide" type="button" disabled>Set sail &amp; find a rival ⚓</button>
-          <p class="hint small" id="sail-hint">You need a Captain and at least 3 crewmates to set sail.</p>
+          <p class="hint small" id="sail-hint">Fill every role to set sail.</p>
         </section>
 
-        <section class="roster card" aria-labelledby="roster-title">
-          <div class="roster-head"><h3 id="roster-title">The recruitment board</h3><label class="sr-only" for="search">Search characters</label><input id="search" type="search" placeholder="Search a name…" autocomplete="off"></div>
-          <div id="filters" class="filters" role="group" aria-label="Filter by group"></div>
-          <ul id="roster" class="roster-grid"></ul>
+        <section class="spinner card" aria-labelledby="spin-title">
+          <h3 id="spin-title">The draft wheel</h3>
+          <p class="spin-role" id="spin-role"></p>
+          <div class="reel-frame"><div id="reel" class="reel" aria-hidden="true">Ready to spin…</div></div>
+          <button id="spin" class="primary spin-btn" type="button">Spin ⟳</button>
+          <p class="hint center" id="respins"></p>
+          <ul id="options" class="options" aria-label="Spin results" aria-live="polite"></ul>
         </section>
       </div>
     </section>

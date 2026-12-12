@@ -1,9 +1,11 @@
 'use strict';
-// Crew Builder: build a crew, see its combined bounty, then battle a random rival crew.
+// Crew Builder: spin to draft a crew role by role, see its combined bounty, then battle a random rival crew.
 
 const ROLES = [
   { id: 'captain', name: 'Captain', icon: '☠', combat: true, points: 2, contest: 'Captains’ showdown' },
   { id: 'fighter', name: 'Swordsman / Fighter', icon: '⚔', combat: true, points: 1, contest: 'Clash of the vanguard' },
+  { id: 'haki', name: 'Conqueror’s Haki', icon: '👑', combat: true, points: 2, contest: 'Clash of Conqueror’s Haki' },
+  { id: 'fruit', name: 'Devil Fruit User', icon: '🍈', combat: true, points: 1, contest: 'Devil Fruit showdown' },
   { id: 'navigator', name: 'Navigator', icon: '🧭', combat: false, points: 1, contest: 'Steering through the storm' },
   { id: 'cook', name: 'Cook', icon: '🍖', combat: false, points: 1, contest: 'Galley cook-off' },
   { id: 'doctor', name: 'Doctor', icon: '✚', combat: false, points: 1, contest: 'Patching up the wounded' },
@@ -12,70 +14,71 @@ const ROLES = [
   { id: 'musician', name: 'Musician', icon: '♪', combat: false, points: 1, contest: 'Battle of morale' },
   { id: 'archaeologist', name: 'Archaeologist', icon: '📜', combat: false, points: 1, contest: 'Reading the Poneglyph first' },
 ];
+const ROLE = Object.fromEntries(ROLES.map(r => [r.id, r]));
 
 const GROUPS = {
   straw: 'Straw Hats', emperor: 'Emperors & Legends', supernova: 'Worst Generation', warlord: 'Warlords & Rivals', marine: 'Marines', ally: 'Allies & Others',
 };
 
-// [name, group, bounty (null = unknown / none), power 1–100, roles they excel at]
+// [name, group, bounty (null = unknown / none), power 1–100, roles they excel at, Devil Fruit, Conqueror's Haki]
 const CHARACTERS = [
-  ['Monkey D. Luffy', 'straw', 3000000000, 97, ['captain', 'fighter']],
-  ['Roronoa Zoro', 'straw', 1111000000, 93, ['fighter']],
-  ['Nami', 'straw', 366000000, 55, ['navigator']],
-  ['Usopp', 'straw', 500000000, 58, ['sniper', 'shipwright']],
-  ['Sanji', 'straw', 1032000000, 90, ['cook', 'fighter']],
-  ['Tony Tony Chopper', 'straw', 1000, 57, ['doctor']],
-  ['Nico Robin', 'straw', 930000000, 72, ['archaeologist']],
-  ['Franky', 'straw', 394000000, 74, ['shipwright']],
-  ['Brook', 'straw', 383000000, 70, ['musician', 'fighter']],
-  ['Jinbe', 'straw', 1100000000, 86, ['navigator', 'fighter']],
-  ['Gol D. Roger', 'emperor', 5564800000, 100, ['captain']],
-  ['Edward Newgate', 'emperor', 5046000000, 100, ['captain']],
-  ['Kaido', 'emperor', 4611100000, 100, ['captain', 'fighter']],
-  ['Charlotte Linlin', 'emperor', 4388000000, 98, ['captain']],
-  ['Shanks', 'emperor', 4048900000, 99, ['captain', 'fighter']],
-  ['Marshall D. Teach', 'emperor', 3996000000, 98, ['captain']],
-  ['Silvers Rayleigh', 'emperor', null, 96, ['fighter', 'shipwright']],
-  ['Benn Beckman', 'emperor', null, 91, ['fighter', 'sniper']],
-  ['Yasopp', 'emperor', null, 80, ['sniper']],
-  ['Marco', 'emperor', 1374000000, 90, ['doctor', 'fighter']],
-  ['Charlotte Katakuri', 'emperor', 1057000000, 92, ['fighter']],
-  ['Portgas D. Ace', 'emperor', 550000000, 88, ['fighter', 'captain']],
-  ['Kozuki Oden', 'emperor', null, 96, ['fighter', 'captain']],
-  ['Trafalgar Law', 'supernova', 3000000000, 92, ['captain', 'doctor']],
-  ['Eustass Kid', 'supernova', 3000000000, 91, ['captain', 'shipwright']],
-  ['Killer', 'supernova', 200000000, 78, ['fighter']],
-  ['Jewelry Bonney', 'supernova', 320000000, 72, ['captain']],
-  ['Scratchmen Apoo', 'supernova', 350000000, 68, ['musician', 'captain']],
-  ['Basil Hawkins', 'supernova', 320000000, 70, ['captain']],
-  ['X Drake', 'supernova', 222000000, 76, ['captain', 'fighter']],
-  ['Capone Bege', 'supernova', 350000000, 72, ['captain']],
-  ['Urouge', 'supernova', 108000000, 70, ['captain']],
-  ['Dracule Mihawk', 'warlord', 3590000000, 98, ['fighter']],
-  ['Buggy', 'warlord', 3189000000, 45, ['captain']],
-  ['Crocodile', 'warlord', 1965000000, 85, ['captain']],
-  ['Boa Hancock', 'warlord', 1659000000, 88, ['captain', 'fighter']],
-  ['Donquixote Doflamingo', 'warlord', 340000000, 88, ['captain']],
-  ['Van Augur', 'warlord', 457000000, 75, ['sniper', 'navigator']],
-  ['Monkey D. Garp', 'marine', null, 97, ['fighter', 'captain']],
-  ['Sakazuki (Akainu)', 'marine', null, 98, ['captain']],
-  ['Smoker', 'marine', null, 80, ['captain', 'fighter']],
-  ['Koby', 'marine', null, 76, ['fighter']],
-  ['Tashigi', 'marine', null, 65, ['fighter']],
-  ['Jaguar D. Saul', 'marine', null, 82, ['archaeologist', 'fighter']],
-  ['Sabo', 'ally', 602000000, 89, ['fighter']],
-  ['Emporio Ivankov', 'ally', null, 84, ['doctor']],
-  ['Dr. Kureha', 'ally', null, 45, ['doctor']],
-  ['Red-Leg Zeff', 'ally', null, 72, ['cook', 'fighter']],
-  ['Charlotte Pudding', 'ally', null, 40, ['cook']],
-  ['Bentham (Mr. 2)', 'ally', 32000000, 62, ['musician', 'fighter']],
-  ['Bartolomeo', 'ally', 200000000, 72, ['captain']],
-  ['Cavendish', 'ally', 280000000, 77, ['captain', 'fighter']],
-  ['Tom', 'ally', null, 62, ['shipwright']],
-  ['Iceburg', 'ally', null, 42, ['shipwright']],
-  ['Professor Clover', 'ally', null, 30, ['archaeologist']],
-  ['Nefertari Vivi', 'ally', null, 38, ['navigator']],
-].map(([name, group, bounty, power, roles], i) => ({ id: i, name, group, bounty, power, roles }));
+  ['Monkey D. Luffy', 'straw', 3000000000, 97, ['captain', 'fighter'], 'Gomu Gomu no Mi', true],
+  ['Roronoa Zoro', 'straw', 1111000000, 93, ['fighter'], null, true],
+  ['Nami', 'straw', 366000000, 55, ['navigator'], null, false],
+  ['Usopp', 'straw', 500000000, 58, ['sniper', 'shipwright'], null, false],
+  ['Sanji', 'straw', 1032000000, 90, ['cook', 'fighter'], null, false],
+  ['Tony Tony Chopper', 'straw', 1000, 57, ['doctor'], 'Hito Hito no Mi', false],
+  ['Nico Robin', 'straw', 930000000, 72, ['archaeologist'], 'Hana Hana no Mi', false],
+  ['Franky', 'straw', 394000000, 74, ['shipwright'], null, false],
+  ['Brook', 'straw', 383000000, 70, ['musician', 'fighter'], 'Yomi Yomi no Mi', false],
+  ['Jinbe', 'straw', 1100000000, 86, ['navigator', 'fighter'], null, false],
+  ['Gol D. Roger', 'emperor', 5564800000, 100, ['captain'], null, true],
+  ['Edward Newgate', 'emperor', 5046000000, 100, ['captain'], 'Gura Gura no Mi', true],
+  ['Kaido', 'emperor', 4611100000, 100, ['captain', 'fighter'], 'Uo Uo no Mi', true],
+  ['Charlotte Linlin', 'emperor', 4388000000, 98, ['captain'], 'Soru Soru no Mi', true],
+  ['Shanks', 'emperor', 4048900000, 99, ['captain', 'fighter'], null, true],
+  ['Marshall D. Teach', 'emperor', 3996000000, 98, ['captain'], 'Yami Yami no Mi', false],
+  ['Silvers Rayleigh', 'emperor', null, 96, ['fighter', 'shipwright'], null, true],
+  ['Benn Beckman', 'emperor', null, 91, ['fighter', 'sniper'], null, false],
+  ['Yasopp', 'emperor', null, 80, ['sniper'], null, false],
+  ['Marco', 'emperor', 1374000000, 90, ['doctor', 'fighter'], 'Tori Tori no Mi (Phoenix)', false],
+  ['Charlotte Katakuri', 'emperor', 1057000000, 92, ['fighter'], 'Mochi Mochi no Mi', true],
+  ['Portgas D. Ace', 'emperor', 550000000, 88, ['fighter', 'captain'], 'Mera Mera no Mi', true],
+  ['Kozuki Oden', 'emperor', null, 96, ['fighter', 'captain'], null, true],
+  ['Trafalgar Law', 'supernova', 3000000000, 92, ['captain', 'doctor'], 'Ope Ope no Mi', false],
+  ['Eustass Kid', 'supernova', 3000000000, 91, ['captain', 'shipwright'], 'Jiki Jiki no Mi', true],
+  ['Killer', 'supernova', 200000000, 78, ['fighter'], null, false],
+  ['Jewelry Bonney', 'supernova', 320000000, 72, ['captain'], 'Toshi Toshi no Mi', false],
+  ['Scratchmen Apoo', 'supernova', 350000000, 68, ['musician', 'captain'], 'Oto Oto no Mi', false],
+  ['Basil Hawkins', 'supernova', 320000000, 70, ['captain'], 'Wara Wara no Mi', false],
+  ['X Drake', 'supernova', 222000000, 76, ['captain', 'fighter'], 'Ryu Ryu no Mi (Allosaurus)', false],
+  ['Capone Bege', 'supernova', 350000000, 72, ['captain'], 'Shiro Shiro no Mi', false],
+  ['Urouge', 'supernova', 108000000, 70, ['captain'], null, false],
+  ['Dracule Mihawk', 'warlord', 3590000000, 98, ['fighter'], null, false],
+  ['Buggy', 'warlord', 3189000000, 45, ['captain'], 'Bara Bara no Mi', false],
+  ['Crocodile', 'warlord', 1965000000, 85, ['captain'], 'Suna Suna no Mi', false],
+  ['Boa Hancock', 'warlord', 1659000000, 88, ['captain', 'fighter'], 'Mero Mero no Mi', true],
+  ['Donquixote Doflamingo', 'warlord', 340000000, 88, ['captain'], 'Ito Ito no Mi', true],
+  ['Van Augur', 'warlord', 457000000, 75, ['sniper', 'navigator'], 'Wapu Wapu no Mi', false],
+  ['Monkey D. Garp', 'marine', null, 97, ['fighter', 'captain'], null, true],
+  ['Sakazuki (Akainu)', 'marine', null, 98, ['captain'], 'Magu Magu no Mi', false],
+  ['Smoker', 'marine', null, 80, ['captain', 'fighter'], 'Moku Moku no Mi', false],
+  ['Koby', 'marine', null, 76, ['fighter'], null, false],
+  ['Tashigi', 'marine', null, 65, ['fighter'], null, false],
+  ['Jaguar D. Saul', 'marine', null, 82, ['archaeologist', 'fighter'], null, false],
+  ['Sabo', 'ally', 602000000, 89, ['fighter'], 'Mera Mera no Mi', false],
+  ['Emporio Ivankov', 'ally', null, 84, ['doctor'], 'Horu Horu no Mi', false],
+  ['Dr. Kureha', 'ally', null, 45, ['doctor'], null, false],
+  ['Red-Leg Zeff', 'ally', null, 72, ['cook', 'fighter'], null, false],
+  ['Charlotte Pudding', 'ally', null, 40, ['cook'], 'Memo Memo no Mi', false],
+  ['Bentham (Mr. 2)', 'ally', 32000000, 62, ['musician', 'fighter'], 'Mane Mane no Mi', false],
+  ['Bartolomeo', 'ally', 200000000, 72, ['captain'], 'Bari Bari no Mi', false],
+  ['Cavendish', 'ally', 280000000, 77, ['captain', 'fighter'], null, true],
+  ['Tom', 'ally', null, 62, ['shipwright'], null, false],
+  ['Iceburg', 'ally', null, 42, ['shipwright'], null, false],
+  ['Professor Clover', 'ally', null, 30, ['archaeologist'], null, false],
+  ['Nefertari Vivi', 'ally', null, 38, ['navigator'], null, false],
+].map(([name, group, bounty, power, roles, fruit, conq], i) => ({ id: i, name, group, bounty, power, roles, fruit, conq }));
 
 const QUOTES = [
   ['I don’t wanna conquer anything. I just think the guy with the most freedom in this whole ocean is the Pirate King!', 'Monkey D. Luffy'],
@@ -93,11 +96,16 @@ const QUOTES = [
 
 const RIVAL_FIRST = ['Crimson', 'Iron', 'Thunder', 'Black Tide', 'Golden', 'Howling', 'Storm', 'Bone', 'Sea King', 'Emerald', 'Midnight', 'Scarlet'];
 const RIVAL_LAST = ['Kraken', 'Gale', 'Serpent', 'Cutlass', 'Wolf', 'Lantern', 'Whirlpool', 'Shark', 'Phoenix', 'Anchor', 'Typhoon', 'Moon'];
+const RESPINS = 3;
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = id => document.getElementById(id);
 const crew = Object.fromEntries(ROLES.map(r => [r.id, null]));
 let activeRole = 'captain';
-let filter = 'all';
+let respins = RESPINS;
+let spun = new Set();      // roles that already used their free spin
+let options = [];          // characters offered for the active role
+let spinning = false;
 let battleTimer = null;
 let battleState = null;
 
@@ -108,6 +116,7 @@ const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0;
 const pick = list => list[Math.floor(Math.random() * list.length)];
 const members = team => ROLES.map(r => team[r.id]).filter(Boolean);
 const totalBounty = team => members(team).reduce((sum, c) => sum + (c.bounty || 0), 0);
+const fits = (c, roleId) => roleId === 'haki' ? c.conq : roleId === 'fruit' ? Boolean(c.fruit) : c.roles.includes(roleId);
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -138,7 +147,90 @@ function bonds(team) {
   return Object.entries(counts).filter(([, n]) => n >= 3).map(([group, n]) => ({ group, n, bonus: n >= 5 ? 10 : 5 }));
 }
 
-/* ---------- Builder ---------- */
+/* ---------- Draft: spinning for options ---------- */
+function drawOptions(roleId, exclude) {
+  const pool = CHARACTERS.filter(c => !exclude.has(c.id));
+  const suited = shuffle(pool.filter(c => fits(c, roleId)));
+  const wanted = Math.min(suited.length, pick([1, 2, 2, 3, 3]));
+  const chosen = suited.slice(0, wanted);
+  const rest = shuffle(pool.filter(c => !chosen.includes(c)));
+  return shuffle([...chosen, ...rest.slice(0, 3 - chosen.length)]);
+}
+
+function spinCost() { return spun.has(activeRole) ? 1 : 0; }
+
+function spin() {
+  if (spinning || crew[activeRole]) return;
+  const cost = spinCost();
+  if (cost > respins) return;
+  respins -= cost;
+  spun.add(activeRole);
+  spinning = true;
+  options = [];
+  const used = new Set(members(crew).map(c => c.id));
+  const result = drawOptions(activeRole, used);
+  render();
+  const reel = $('reel');
+  reel.classList.add('rolling');
+  let ticks = REDUCED_MOTION ? 1 : 16;
+  const roll = () => {
+    reel.textContent = pick(CHARACTERS).name;
+    if (--ticks > 0) setTimeout(roll, 55 + (16 - ticks) * 6);
+    else {
+      reel.classList.remove('rolling');
+      reel.textContent = `${ROLE[activeRole].icon} Pick one!`;
+      spinning = false;
+      options = result;
+      render();
+      $('options').querySelector('button')?.focus();
+    }
+  };
+  roll();
+}
+
+function recruit(c) {
+  crew[activeRole] = c;
+  options = [];
+  const next = ROLES.find(r => !crew[r.id]);
+  if (next) activeRole = next.id;
+  $('reel').textContent = next ? 'Ready to spin…' : 'Crew complete!';
+  render();
+}
+
+function quickDraft() {
+  const used = new Set(members(crew).map(c => c.id));
+  for (const role of ROLES) {
+    if (crew[role.id]) continue;
+    const c = drawOptions(role.id, used)[0];
+    crew[role.id] = c;
+    used.add(c.id);
+    spun.add(role.id);
+  }
+  options = [];
+  $('reel').textContent = 'Crew complete!';
+  render();
+}
+
+function startOver() {
+  for (const r of ROLES) crew[r.id] = null;
+  activeRole = 'captain';
+  respins = RESPINS;
+  spun = new Set();
+  options = [];
+  $('reel').textContent = 'Ready to spin…';
+  render();
+}
+
+/* ---------- Render ---------- */
+function tags(c, roleId) {
+  const box = el('span', 'tags');
+  if (roleId && fits(c, roleId)) box.append(el('span', 'tag fit', `★ Fits ${ROLE[roleId].name}`));
+  else if (roleId) box.append(el('span', 'tag off', 'Wildcard: off-role'));
+  if (c.conq) box.append(el('span', 'tag haki', '👑 Conqueror’s Haki'));
+  if (c.fruit) box.append(el('span', 'tag fruit', `🍈 ${c.fruit}`));
+  return box;
+}
+
 function renderSlots() {
   const list = $('slots');
   list.replaceChildren();
@@ -147,129 +239,100 @@ function renderSlots() {
     const li = el('li');
     const btn = el('button', 'slot' + (role.id === activeRole ? ' active' : '') + (member ? ' filled' : ''));
     btn.type = 'button';
+    btn.disabled = Boolean(member) || spinning || (options.length > 0 && role.id !== activeRole);
     btn.setAttribute('aria-pressed', String(role.id === activeRole));
     btn.append(el('span', 'slot-icon', role.icon));
     const info = el('span', 'slot-info');
     info.append(el('span', 'slot-role', role.name));
     if (member) {
       const who = el('span', 'slot-who', member.name);
-      if (member.roles.includes(role.id)) who.append(el('span', 'fit', ' ★ perfect fit'));
+      if (fits(member, role.id)) who.append(el('span', 'fit', ' ★'));
       info.append(who);
-    } else info.append(el('span', 'slot-empty', role.id === activeRole ? 'Pick from the board →' : 'Empty'));
+    } else info.append(el('span', 'slot-empty', role.id === activeRole ? 'Spin for this role →' : 'Empty'));
     btn.append(info);
-    btn.addEventListener('click', () => { activeRole = role.id; render(); });
+    btn.addEventListener('click', () => { activeRole = role.id; options = []; render(); });
     li.append(btn);
     if (member) {
       const remove = el('button', 'remove', '×');
       remove.type = 'button';
-      remove.setAttribute('aria-label', `Remove ${member.name} from ${role.name}`);
-      remove.addEventListener('click', () => { crew[role.id] = null; activeRole = role.id; render(); });
+      remove.disabled = respins === 0 || spinning || options.length > 0;
+      remove.title = respins === 0 ? 'No re-spins left to replace this crewmate' : 'Release and re-spin this role (uses 1 re-spin)';
+      remove.setAttribute('aria-label', `Release ${member.name} from ${role.name}`);
+      remove.addEventListener('click', () => { crew[role.id] = null; activeRole = role.id; options = []; $('reel').textContent = 'Ready to spin…'; render(); });
       li.append(remove);
     }
     list.append(li);
   }
 }
 
-function renderRoster() {
-  const query = $('search').value.trim().toLowerCase();
-  const used = new Set(members(crew).map(c => c.id));
-  const role = ROLES.find(r => r.id === activeRole);
-  const grid = $('roster');
-  grid.replaceChildren();
-  const shown = CHARACTERS.filter(c => (filter === 'all' || c.group === filter) && c.name.toLowerCase().includes(query));
-  for (const c of shown) {
+function renderSpinner() {
+  const role = ROLE[activeRole];
+  const full = members(crew).length === ROLES.length;
+  $('spin-role').textContent = full ? 'Every role is filled.' : `Now drafting: ${role.icon} ${role.name}`;
+  const cost = spinCost();
+  const spinBtn = $('spin');
+  spinBtn.disabled = full || spinning || Boolean(crew[activeRole]) || cost > respins;
+  spinBtn.textContent = spinning ? 'Spinning…' : cost ? 'Re-spin (uses 1) ⟳' : 'Spin ⟳';
+  $('respins').textContent = `${respins} re-spin${respins === 1 ? '' : 's'} left · first spin for each role is free`;
+  $('quick-draft').disabled = full || spinning;
+  const list = $('options');
+  list.replaceChildren();
+  for (const c of options) {
     const li = el('li');
-    const card = el('button', 'poster' + (used.has(c.id) ? ' taken' : '') + (c.roles.includes(activeRole) ? ' suits' : ''));
+    const card = el('button', 'poster' + (fits(c, activeRole) ? ' suits' : ''));
     card.type = 'button';
-    card.disabled = used.has(c.id);
-    card.append(el('span', 'wanted', used.has(c.id) ? 'ON YOUR CREW' : 'WANTED'), badge(c), el('span', 'poster-name', c.name));
-    card.append(el('span', 'poster-bounty', bountyLabel(c)));
+    card.append(el('span', 'wanted', 'WANTED'), badge(c), el('span', 'poster-name', c.name), el('span', 'poster-bounty', bountyLabel(c)));
     const meta = el('span', 'poster-meta');
-    meta.append(el('span', 'power', `Power ${c.power}`), el('span', 'skills', c.roles.map(id => ROLES.find(r => r.id === id).icon).join(' ')));
-    card.append(meta);
-    card.title = `Best roles: ${c.roles.map(id => ROLES.find(r => r.id === id).name).join(', ')}`;
-    card.setAttribute('aria-label', `${c.name}, ${bountyLabel(c)}, power ${c.power}. Best roles: ${c.roles.map(id => ROLES.find(r => r.id === id).name).join(', ')}.${used.has(c.id) ? ' Already on your crew.' : ` Recruit as ${role.name}.`}`);
+    meta.append(el('span', null, `Power ${c.power}`), el('span', null, GROUPS[c.group]));
+    card.append(meta, tags(c, activeRole), el('span', 'recruit', `Recruit as ${role.name}`));
+    card.setAttribute('aria-label', `Recruit ${c.name} as ${role.name}. ${bountyLabel(c)}, power ${c.power}.${fits(c, activeRole) ? ' Fits this role.' : ' Off-role wildcard.'}${c.conq ? ' Has Conqueror’s Haki.' : ''}${c.fruit ? ` Ate the ${c.fruit}.` : ''}`);
     card.addEventListener('click', () => recruit(c));
     li.append(card);
-    grid.append(li);
+    list.append(li);
   }
-  if (!shown.length) grid.append(el('li', 'none', 'No pirates by that name on this board.'));
 }
 
 function renderSummary() {
   const count = members(crew).length;
   $('crew-bounty').textContent = berries(totalBounty(crew));
   $('crew-count').textContent = `${count} of ${ROLES.length} roles filled`;
-  const role = ROLES.find(r => r.id === activeRole);
-  $('slot-hint').textContent = `Recruiting for: ${role.icon} ${role.name}. Pirates who suit this role glow gold on the board.`;
-  const ready = crew.captain && count >= 4;
+  const ready = count === ROLES.length;
   $('set-sail').disabled = !ready;
-  $('sail-hint').textContent = ready ? 'Your crew is ready. Empty roles will be forfeited in battle.' : 'You need a Captain and at least 3 crewmates to set sail.';
-  if (count === ROLES.length) $('sail-hint').textContent = 'A full crew! The seas tremble.';
+  $('sail-hint').textContent = ready ? 'A full crew! The seas tremble.' : 'Fill every role to set sail.';
   const box = $('bonds');
   box.replaceChildren();
   for (const b of bonds(crew)) box.append(el('span', `bond g-${b.group}`, `Crew bond: ${b.n} ${GROUPS[b.group]} (+${b.bonus} power each)`));
 }
 
-function render() { renderSlots(); renderRoster(); renderSummary(); }
-
-function recruit(c) {
-  crew[activeRole] = c;
-  const next = ROLES.find(r => !crew[r.id]);
-  if (next) activeRole = next.id;
-  render();
-}
-
-function renderFilters() {
-  const box = $('filters');
-  for (const [id, label] of [['all', 'Everyone'], ...Object.entries(GROUPS)]) {
-    const chip = el('button', 'chip' + (id !== 'all' ? ` g-${id}` : ''), label);
-    chip.type = 'button';
-    chip.setAttribute('aria-pressed', String(id === filter));
-    chip.addEventListener('click', () => {
-      filter = id;
-      for (const other of box.children) other.setAttribute('aria-pressed', String(other === chip));
-      renderRoster();
-    });
-    box.append(chip);
-  }
-}
-
-function randomFill() {
-  const used = new Set(members(crew).map(c => c.id));
-  for (const role of ROLES) {
-    if (crew[role.id]) continue;
-    const options = CHARACTERS.filter(c => !used.has(c.id));
-    const suited = options.filter(c => c.roles.includes(role.id));
-    const choice = pick(suited.length && Math.random() < 0.6 ? suited : options);
-    crew[role.id] = choice;
-    used.add(choice.id);
-  }
-  render();
-}
+function render() { renderSlots(); renderSpinner(); renderSummary(); }
 
 /* ---------- Battle ---------- */
 function makeRival() {
   const taken = new Set(members(crew).map(c => c.id));
-  const pool = shuffle(CHARACTERS.filter(c => !taken.has(c.id)));
   const rival = Object.fromEntries(ROLES.map(r => [r.id, null]));
-  // Random order: the rival fills the same roles you did, with random recruits in random seats.
-  ROLES.filter(r => crew[r.id]).forEach((r, i) => { rival[r.id] = pool[i]; });
-  const name = `${pick(RIVAL_FIRST)} ${pick(RIVAL_LAST)} Pirates`;
-  return { name, team: rival };
+  // Random order: roles are drafted in a shuffled order, each from a random spin.
+  for (const role of shuffle(ROLES)) {
+    const c = drawOptions(role.id, taken)[0];
+    rival[role.id] = c;
+    taken.add(c.id);
+  }
+  return { name: `${pick(RIVAL_FIRST)} ${pick(RIVAL_LAST)} Pirates`, team: rival };
 }
 
 function duelScore(c, role, team) {
-  const fit = c.roles.includes(role.id);
+  const fit = fits(c, role.id);
   const bond = bonds(team).find(b => b.group === c.group)?.bonus || 0;
   const luck = Math.random() * 28;
-  const base = role.combat ? c.power + (fit ? 12 : 0) : c.power * 0.35 + (fit ? 60 : 12);
-  return { total: Math.round(base + bond + luck), fit, bond };
+  const special = role.id === 'haki' || role.id === 'fruit';
+  const base = role.combat ? c.power + (fit ? 12 : special ? -20 : 0) : c.power * 0.35 + (fit ? 60 : 12);
+  return { total: Math.max(1, Math.round(base + bond + luck)), fit, bond };
 }
 
 const WIN_LINES = {
   captain: ['stares down the rival captain and wins the clash of wills!', 'lands the final blow in a captain-versus-captain showdown!'],
   fighter: ['cuts through the enemy vanguard!', 'overpowers the opponent in a brutal exchange!'],
+  haki: ['unleashes Conqueror’s Haki and the rival crew drops to their knees!', 'wins the clash of wills as the sky splits in two!'],
+  fruit: ['turns their Devil Fruit power loose and dominates the fight!', 'outsmarts the opponent with a clever Devil Fruit trick!'],
   navigator: ['reads the wind and steers the ship to safety!', 'spots the incoming storm before anyone else!'],
   cook: ['feeds the crew a feast that restores everyone’s strength!', 'wins the galley cook-off by a mile!'],
   doctor: ['keeps every wounded crewmate on their feet!', 'saves the day with emergency treatment!'],
@@ -284,11 +347,10 @@ function startBattle() {
   const rival = makeRival();
   const duels = ROLES.map(role => {
     const a = crew[role.id], b = rival.team[role.id];
-    if (!a || !b) return null;
     const sa = duelScore(a, role, crew), sb = duelScore(b, role, rival.team);
     if (sa.total === sb.total) sa.total += Math.random() < 0.5 ? 1 : -1;
     return { role, a, b, sa, sb, youWin: sa.total > sb.total };
-  }).filter(Boolean);
+  });
   battleState = { rival, duels, shown: 0, you: 0, them: 0 };
 
   $('builder').hidden = true;
@@ -359,7 +421,7 @@ function finishBattle() {
   box.replaceChildren();
   box.append(el('p', 'eyebrow', youWin ? 'VICTORY' : 'DEFEAT'));
   box.append(el('h3', null, youWin ? `The ${s.rival.name} have been sent flying!` : `The ${s.rival.name} won this round…`));
-  box.append(el('p', null, `Final score ${s.you} – ${s.them}.${tiebreak} ${youWin ? 'Your crew’s legend grows. Expect your bounties to rise!' : 'Every great crew loses a battle. Train up, rethink your roles, and get back out there.'}`));
+  box.append(el('p', null, `Final score ${s.you} – ${s.them}.${tiebreak} ${youWin ? 'Your crew’s legend grows. Expect your bounties to rise!' : 'Every great crew loses a battle. Spin up a new crew and get back out there.'}`));
   const [text, who] = youWin ? QUOTES[4] : QUOTES[8];
   const q = el('blockquote', null, `“${text}”`);
   q.append(el('cite', null, ` — ${who}`));
@@ -379,10 +441,9 @@ function skipBattle() {
 document.addEventListener('DOMContentLoaded', () => {
   showQuote();
   $('quote-next').addEventListener('click', () => showQuote(1));
-  renderFilters();
-  $('search').addEventListener('input', renderRoster);
-  $('random-fill').addEventListener('click', randomFill);
-  $('clear-crew').addEventListener('click', () => { for (const r of ROLES) crew[r.id] = null; activeRole = 'captain'; render(); });
+  $('spin').addEventListener('click', spin);
+  $('quick-draft').addEventListener('click', quickDraft);
+  $('clear-crew').addEventListener('click', startOver);
   $('set-sail').addEventListener('click', startBattle);
   $('rematch').addEventListener('click', startBattle);
   $('skip').addEventListener('click', skipBattle);
