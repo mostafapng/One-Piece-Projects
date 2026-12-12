@@ -42,7 +42,7 @@ def build(source_path, translations_path, existing_path, destination):
             raise ValueError(f'Missing content in episode {number}')
         if number in originals:
             result = originals[number].copy()
-            result.update(title=entry['titulo'], source='Log Pose · original episode notes', source_url='', bundled=True)
+            result.update(title=entry['titulo'], source='Poneglyph · original episode notes', source_url='', bundled=True)
         else:
             result = {
                 'number': number, 'title': entry['titulo'], 'summary': summary,

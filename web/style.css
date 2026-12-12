@@ -4,4 +4,35 @@
 .recap .translation-note{font-family:system-ui,sans-serif;font-size:10px;line-height:1.7;color:#887b63;margin:18px 0 12px}.original-synopsis{border:1px solid #e3d5b6;padding:12px 14px;margin:12px 0 16px;background:#f7eedc}.original-synopsis summary{font-size:11px;color:#7b6745;cursor:pointer;line-height:1.6}.original-synopsis p{font-size:16px;margin:16px 0 0;color:#777260}
 
 .ai-settings{border:1px solid var(--line);padding:14px 18px;margin:0 0 22px;background:#fff8e8}.ai-settings summary{font-family:Fell,serif;font-size:16px;cursor:pointer;color:#7b6745}.ai-settings label{margin-top:15px}.ai-settings input{max-width:460px}.ai-settings p{font-size:11px;line-height:1.7;color:var(--muted);margin:10px 0 0}
-.crew-link{color:var(--gold);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.4px;border:1px solid var(--gold);border-radius:999px;padding:7px 14px;margin-right:14px;white-space:nowrap}.crew-link:hover{background:#e7b96322}
+
+/* Poneglyph redesign: navigation, Straw Hat poster wall, Crew Builder promo */
+.site-nav{display:flex;gap:6px}
+.site-nav a{color:#d9ccb0;text-decoration:none;font-size:12px;font-weight:650;padding:8px 14px;border:1px solid transparent;border-radius:999px}
+.site-nav a:hover{color:#fff}
+.site-nav a[aria-current=page]{border-color:var(--gold);color:var(--gold)}
+.hero{background:radial-gradient(circle at 78% 40%,#1d4b63 0,var(--sea) 42%,var(--deep) 100%)}
+.poster-wall{position:relative;height:360px;width:100%;max-width:470px;justify-self:center}
+.wanted-poster{position:absolute;margin:0;width:150px;background:#f0dfb8;padding:8px 8px 10px;border-radius:2px;box-shadow:inset 0 0 0 3px #e3cd9c,inset 0 0 0 4px #b8995f,0 14px 30px #0008;text-align:center;transition:transform .25s}
+.wanted-poster:hover{z-index:9;transform:translateY(-10px) rotate(0) scale(1.06)!important}
+.wp-title{display:block;font-family:Pirata,Georgia,serif;font-size:26px;line-height:1;color:#4a2d1a;letter-spacing:2px;margin:2px 0 6px}
+.wanted-poster img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 15%;border:3px solid #4a2d1a;filter:sepia(.22) contrast(1.05);background:#d9c391}
+.wanted-poster figcaption{font-family:Fell,Georgia,serif;font-size:17px;color:#3a2516;margin-top:5px;line-height:1.1}
+.wanted-poster figcaption span{display:block;font-family:Pirata,Georgia,serif;font-size:14px;color:#4a2d1a}
+.wp0{left:0;top:60px;transform:rotate(-11deg)}
+.wp1{left:72px;top:18px;transform:rotate(-5deg);z-index:2}
+.wp2{left:158px;top:0;transform:rotate(1deg);z-index:4;width:168px}
+.wp3{left:246px;top:22px;transform:rotate(6deg);z-index:3}
+.wp4{left:318px;top:66px;transform:rotate(12deg);z-index:1}
+.crew-promo{margin:46px 0 0;display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;background:var(--deep);color:#f5eddb;border-radius:6px;padding:34px 36px;overflow:hidden;position:relative}
+.crew-promo .eyebrow{color:var(--gold)}
+.crew-promo h2{font-family:Pirata,Georgia,serif;font-weight:400;font-size:44px;line-height:1.05;margin:0 0 12px}
+.crew-promo p{font-family:Fell,Georgia,serif;font-size:17px;line-height:1.6;color:#d6d4c4}
+.promo-cta{display:inline-flex;text-decoration:none;font-size:14px;margin-top:6px}
+.promo-faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.promo-faces img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 15%;border-radius:4px;border:2px solid #e7b96355;filter:saturate(1.05)}
+.promo-faces img:nth-child(odd){transform:translateY(10px)}
+@media(max-width:950px){.poster-wall{transform:scale(.82);transform-origin:top center}}
+@media(max-width:650px){.site-nav a{padding:6px 9px;font-size:11px}.poster-wall{position:relative;margin:26px auto 0;transform:scale(.74);transform-origin:top center;height:290px;max-width:470px;left:50%;margin-left:-235px;width:470px}.crew-promo{grid-template-columns:1fr;padding:26px 22px}.crew-promo h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.wanted-poster{transition:none}}
+.site-nav a{white-space:nowrap}
+@media(max-width:650px){.brand small{display:none}.brand>span{font-size:25px}.site-nav{gap:2px}}
