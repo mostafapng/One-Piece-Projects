@@ -307,12 +307,24 @@ function renderSummary() {
 function render() { renderSlots(); renderSpinner(); renderSummary(); }
 
 /* ---------- Battle ---------- */
+// Strength of a character in a role before luck and crew bonds.
+function baseScore(c, role) {
+  const fit = fits(c, role.id);
+  const special = role.id === 'haki' || role.id === 'fruit';
+  return role.combat ? c.power + (fit ? 12 : special ? -20 : 0) : c.power * 0.35 + (fit ? 60 : 12);
+}
+
+// Fair matchmaking: the rival drafts its roles in a random order, and for each role
+// recruits one of the 3 available characters closest in strength to your crewmate.
 function makeRival() {
   const taken = new Set(members(crew).map(c => c.id));
   const rival = Object.fromEntries(ROLES.map(r => [r.id, null]));
-  // Random order: roles are drafted in a shuffled order, each from a random spin.
   for (const role of shuffle(ROLES)) {
-    const c = drawOptions(role.id, taken)[0];
+    const target = baseScore(crew[role.id], role);
+    const closest = shuffle(CHARACTERS.filter(c => !taken.has(c.id)))
+      .sort((a, b) => Math.abs(baseScore(a, role) - target) - Math.abs(baseScore(b, role) - target))
+      .slice(0, 3);
+    const c = pick(closest);
     rival[role.id] = c;
     taken.add(c.id);
   }
@@ -323,9 +335,7 @@ function duelScore(c, role, team) {
   const fit = fits(c, role.id);
   const bond = bonds(team).find(b => b.group === c.group)?.bonus || 0;
   const luck = Math.random() * 28;
-  const special = role.id === 'haki' || role.id === 'fruit';
-  const base = role.combat ? c.power + (fit ? 12 : special ? -20 : 0) : c.power * 0.35 + (fit ? 60 : 12);
-  return { total: Math.max(1, Math.round(base + bond + luck)), fit, bond };
+  return { total: Math.max(1, Math.round(baseScore(c, role) + bond + luck)), fit, bond };
 }
 
 const WIN_LINES = {
