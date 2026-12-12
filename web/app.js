@@ -66,7 +66,7 @@ $('watch-form').addEventListener('submit', event => {
   } catch (error) { $('connection-status').textContent = error.message; }
 });
 function sourceLink(target, data) {
-  const credit = node('p', data.source || 'Log Pose original notes', 'source-note');
+  const credit = node('p', data.source || 'Poneglyph original notes', 'source-note');
   if (data.source_url && /^https:\/\//.test(data.source_url)) {
     credit.append(document.createTextNode(' · '));
     const link = node('a', 'Read the source');

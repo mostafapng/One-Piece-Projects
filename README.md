@@ -1,4 +1,6 @@
-# Log Pose — One Piece companion for Vercel
+# Poneglyph — One Piece companion for Vercel
+
+*Like the stones that record the true history of the world, Poneglyph keeps the story of your voyage: episode recaps, movie stories, and a Crew Builder game.*
 
 A pirate-themed episode and movie companion, now built with **JavaScript and Node.js 22**. It deploys to Vercel as static browser assets plus six Node.js functions. No C++ compiler, Homebrew curl, database, or always-running server is required.
 
@@ -25,7 +27,8 @@ All episode summaries, movie summaries, and the local question helper work **wit
 
 ## What is included
 
-- A **Crew Builder** game at `/crew.html`: spin a draft wheel for each of 11 roles (Captain, Fighter, Conqueror's Haki, Devil Fruit User, Navigator, Cook, Doctor, Sniper, Shipwright, Musician, Archaeologist), keep 1 of 3 random characters from 56, see your crew's combined bounty, then battle a randomly assembled rival crew role by role. Includes rotating motivational One Piece quotes. Runs entirely in the browser.
+- A redesigned home page with a Straw Hat wanted-poster wall and a Crew Builder section.
+- A **Crew Builder** game at `/crew.html`: spin a draft wheel for each of 11 roles (Captain, Fighter, Conqueror's Haki, Devil Fruit User, Navigator, Cook, Doctor, Sniper, Shipwright, Musician, Archaeologist), keep 1 of 3 random characters from 56, see your crew's combined bounty, then battle a randomly assembled rival crew role by role. Every character has a picture (loaded from MyAnimeList's image server; the game falls back to initials if a picture can't load). Includes rotating motivational One Piece quotes. Runs entirely in the browser.
 - **All 1,156 bundled episode summaries**, available without an external episode service.
 - Original English notes for episodes 1–3; English translations/adaptations of Spanish source synopses for 4–1156, with the Spanish originals available for reference.
 - A **watched-episode limit** checked on the server for every recap/chat request.
