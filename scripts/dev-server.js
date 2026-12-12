@@ -33,5 +33,5 @@ const server = createServer(async (req, res) => {
   }
 });
 server.requestTimeout = 30_000;
-server.listen(port, '127.0.0.1', () => console.log(`Log Pose running on loopback port ${port}. Node.js / Vercel-compatible handlers.`));
+server.listen(port, '127.0.0.1', () => console.log(`Poneglyph running on loopback port ${port}. Node.js / Vercel-compatible handlers.`));
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.close(() => process.exit(0)));

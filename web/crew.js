@@ -20,6 +20,66 @@ const GROUPS = {
   straw: 'Straw Hats', emperor: 'Emperors & Legends', supernova: 'Worst Generation', warlord: 'Warlords & Rivals', marine: 'Marines', ally: 'Allies & Others',
 };
 
+// Character pictures from MyAnimeList (images © Eiichiro Oda / Shueisha, Toei Animation).
+const PHOTOS = {
+  "Monkey D. Luffy": 'https://cdn.myanimelist.net/images/characters/9/310307.jpg',
+  "Roronoa Zoro": 'https://cdn.myanimelist.net/images/characters/3/100534.jpg',
+  "Nami": 'https://cdn.myanimelist.net/images/characters/6/59914.jpg',
+  "Usopp": 'https://cdn.myanimelist.net/images/characters/16/188076.jpg',
+  "Sanji": 'https://cdn.myanimelist.net/images/characters/5/136769.jpg',
+  "Tony Tony Chopper": 'https://cdn.myanimelist.net/images/characters/3/100536.jpg',
+  "Nico Robin": 'https://cdn.myanimelist.net/images/characters/16/363700.jpg',
+  "Franky": 'https://cdn.myanimelist.net/images/characters/13/210053.jpg',
+  "Brook": 'https://cdn.myanimelist.net/images/characters/10/161005.jpg',
+  "Jinbe": 'https://cdn.myanimelist.net/images/characters/15/307148.jpg',
+  "Gol D. Roger": 'https://cdn.myanimelist.net/images/characters/3/51747.jpg',
+  "Edward Newgate": 'https://cdn.myanimelist.net/images/characters/3/100236.jpg',
+  "Kaido": 'https://cdn.myanimelist.net/images/characters/4/492819.jpg',
+  "Charlotte Linlin": 'https://cdn.myanimelist.net/images/characters/14/337166.jpg',
+  "Shanks": 'https://cdn.myanimelist.net/images/characters/9/307639.jpg',
+  "Marshall D. Teach": 'https://cdn.myanimelist.net/images/characters/2/109536.jpg',
+  "Silvers Rayleigh": 'https://cdn.myanimelist.net/images/characters/16/141861.jpg',
+  "Benn Beckman": 'https://cdn.myanimelist.net/images/characters/13/110987.jpg',
+  "Yasopp": 'https://cdn.myanimelist.net/images/characters/5/50188.jpg',
+  "Marco": 'https://cdn.myanimelist.net/images/characters/4/100226.jpg',
+  "Charlotte Katakuri": 'https://cdn.myanimelist.net/images/characters/8/342776.jpg',
+  "Portgas D. Ace": 'https://cdn.myanimelist.net/images/characters/2/72220.jpg',
+  "Kozuki Oden": 'https://cdn.myanimelist.net/images/characters/4/433930.jpg',
+  "Trafalgar Law": 'https://cdn.myanimelist.net/images/characters/10/258757.jpg',
+  "Eustass Kid": 'https://cdn.myanimelist.net/images/characters/12/146187.jpg',
+  "Killer": 'https://cdn.myanimelist.net/images/characters/12/51350.jpg',
+  "Jewelry Bonney": 'https://cdn.myanimelist.net/images/characters/14/146045.jpg',
+  "Scratchmen Apoo": 'https://cdn.myanimelist.net/images/characters/14/91154.jpg',
+  "Basil Hawkins": 'https://cdn.myanimelist.net/images/characters/8/391979.jpg',
+  "X Drake": 'https://cdn.myanimelist.net/images/characters/10/146041.jpg',
+  "Capone Bege": 'https://cdn.myanimelist.net/images/characters/9/146047.jpg',
+  "Urouge": 'https://cdn.myanimelist.net/images/characters/9/128325.jpg',
+  "Dracule Mihawk": 'https://cdn.myanimelist.net/images/characters/7/69747.jpg',
+  "Buggy": 'https://cdn.myanimelist.net/images/characters/6/69112.jpg',
+  "Crocodile": 'https://cdn.myanimelist.net/images/characters/6/100535.jpg',
+  "Boa Hancock": 'https://cdn.myanimelist.net/images/characters/14/146013.jpg',
+  "Donquixote Doflamingo": 'https://cdn.myanimelist.net/images/characters/5/349513.jpg',
+  "Van Augur": 'https://cdn.myanimelist.net/images/characters/6/110985.jpg',
+  "Monkey D. Garp": 'https://cdn.myanimelist.net/images/characters/5/509073.jpg',
+  "Sakazuki (Akainu)": 'https://cdn.myanimelist.net/images/characters/16/306908.jpg',
+  "Smoker": 'https://cdn.myanimelist.net/images/characters/5/235841.jpg',
+  "Koby": 'https://cdn.myanimelist.net/images/characters/11/49289.jpg',
+  "Tashigi": 'https://cdn.myanimelist.net/images/characters/2/266983.jpg',
+  "Jaguar D. Saul": 'https://cdn.myanimelist.net/images/characters/5/384781.jpg',
+  "Sabo": 'https://cdn.myanimelist.net/images/characters/15/131855.jpg',
+  "Emporio Ivankov": 'https://cdn.myanimelist.net/images/characters/6/81182.jpg',
+  "Dr. Kureha": 'https://cdn.myanimelist.net/images/characters/5/50719.jpg',
+  "Red-Leg Zeff": 'https://cdn.myanimelist.net/images/characters/9/80527.jpg',
+  "Charlotte Pudding": 'https://cdn.myanimelist.net/images/characters/9/328672.jpg',
+  "Bentham (Mr. 2)": 'https://cdn.myanimelist.net/images/characters/6/146037.jpg',
+  "Bartolomeo": 'https://cdn.myanimelist.net/images/characters/13/249217.jpg',
+  "Cavendish": 'https://cdn.myanimelist.net/images/characters/15/280596.jpg',
+  "Tom": 'https://cdn.myanimelist.net/images/characters/3/61601.jpg',
+  "Iceburg": 'https://cdn.myanimelist.net/images/characters/10/51467.jpg',
+  "Professor Clover": 'https://cdn.myanimelist.net/images/characters/7/83056.jpg',
+  "Nefertari Vivi": 'https://cdn.myanimelist.net/images/characters/9/298188.jpg',
+};
+
 // [name, group, bounty (null = unknown / none), power 1–100, roles they excel at, Devil Fruit, Conqueror's Haki]
 const CHARACTERS = [
   ['Monkey D. Luffy', 'straw', 3000000000, 97, ['captain', 'fighter'], 'Gomu Gomu no Mi', true],
@@ -78,7 +138,7 @@ const CHARACTERS = [
   ['Iceburg', 'ally', null, 42, ['shipwright'], null, false],
   ['Professor Clover', 'ally', null, 30, ['archaeologist'], null, false],
   ['Nefertari Vivi', 'ally', null, 38, ['navigator'], null, false],
-].map(([name, group, bounty, power, roles, fruit, conq], i) => ({ id: i, name, group, bounty, power, roles, fruit, conq }));
+].map(([name, group, bounty, power, roles, fruit, conq], i) => ({ id: i, name, group, bounty, power, roles, fruit, conq, photo: PHOTOS[name] }));
 
 const QUOTES = [
   ['I don’t wanna conquer anything. I just think the guy with the most freedom in this whole ocean is the Pirate King!', 'Monkey D. Luffy'],
@@ -125,10 +185,33 @@ function el(tag, className, text) {
   return node;
 }
 
-function badge(c) {
-  const b = el('span', `badge g-${c.group}`, initials(c.name));
-  b.setAttribute('aria-hidden', 'true');
-  return b;
+// A picture of the character; falls back to coloured initials if the picture can't load.
+function picture(c, className) {
+  const box = el('span', `${className} g-${c.group}`, initials(c.name));
+  box.setAttribute('aria-hidden', 'true');
+  if (c.photo) {
+    const img = document.createElement('img');
+    img.src = c.photo;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    img.addEventListener('load', () => box.classList.add('has-photo'));
+    img.addEventListener('error', () => img.remove());
+    box.append(img);
+  }
+  return box;
+}
+const badge = c => picture(c, 'badge');
+
+function renderMarquee() {
+  const track = $('marquee');
+  if (!track) return;
+  const cards = shuffle(CHARACTERS).map(c => {
+    const card = el('span', 'mini-poster');
+    card.append(el('span', 'mini-wanted', 'WANTED'), picture(c, 'mini-photo'), el('span', 'mini-name', c.name), el('span', 'mini-bounty', c.bounty == null ? '—' : berries(c.bounty)));
+    return card;
+  });
+  track.append(...cards, ...cards.map(card => card.cloneNode(true)));
 }
 
 /* ---------- Quotes ---------- */
@@ -241,7 +324,7 @@ function renderSlots() {
     btn.type = 'button';
     btn.disabled = Boolean(member) || spinning || (options.length > 0 && role.id !== activeRole);
     btn.setAttribute('aria-pressed', String(role.id === activeRole));
-    btn.append(el('span', 'slot-icon', role.icon));
+    btn.append(member ? picture(member, 'slot-icon slot-photo') : el('span', 'slot-icon', role.icon));
     const info = el('span', 'slot-info');
     info.append(el('span', 'slot-role', role.name));
     if (member) {
@@ -281,7 +364,7 @@ function renderSpinner() {
     const li = el('li');
     const card = el('button', 'poster' + (fits(c, activeRole) ? ' suits' : ''));
     card.type = 'button';
-    card.append(el('span', 'wanted', 'WANTED'), badge(c), el('span', 'poster-name', c.name), el('span', 'poster-bounty', bountyLabel(c)));
+    card.append(el('span', 'wanted', 'WANTED'), picture(c, 'portrait'), el('span', 'poster-name', c.name), el('span', 'poster-bounty', bountyLabel(c)));
     const meta = el('span', 'poster-meta');
     meta.append(el('span', null, `Power ${c.power}`), el('span', null, GROUPS[c.group]));
     card.append(meta, tags(c, activeRole), el('span', 'recruit', `Recruit as ${role.name}`));
@@ -450,6 +533,7 @@ function skipBattle() {
 /* ---------- Wire up ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   showQuote();
+  renderMarquee();
   $('quote-next').addEventListener('click', () => showQuote(1));
   $('spin').addEventListener('click', spin);
   $('quick-draft').addEventListener('click', quickDraft);
