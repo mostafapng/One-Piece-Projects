@@ -1,4 +1,4 @@
-// Opens collection photos full size, with previous/next buttons and arrow keys.
+// Opens collection photos and anime stills full size, with previous/next buttons and arrow keys.
 const dialog = document.querySelector('dialog');
 const figures = [...document.querySelectorAll('.shelf figure')];
 let current = 0;
@@ -9,7 +9,7 @@ function show(index) {
   const target = dialog.querySelector('img');
   target.src = source.src;
   target.alt = source.alt;
-  dialog.querySelector('p').textContent = figures[current].querySelector('figcaption b').textContent;
+  dialog.querySelector('p').textContent = figures[current].querySelector('figcaption b')?.textContent ?? '';
 }
 
 figures.forEach((figure, index) => {
