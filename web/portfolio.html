@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mostafa's portfolio</title>
+  <meta name="claude:search" content="A One Piece themed personal portfolio. A wanted poster pinned over an ocean photo opens the page, followed by college, a manga-style page of interests (soccer, basketball, anime, collecting), a tap-to-enlarge gallery of figures, and social links.">
+  <meta name="description" content="Mostafa's portfolio: college, soccer, basketball, anime and a One Piece collection.">
+  <meta name="theme-color" content="#0f3a6b">
+  <link rel="icon" href="assets/art/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css"><script src="portfolio.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to about me</a>
+
+<header class="hero">
+  <img class="sea" src="assets/photos/ocean.jpg" alt="" width="1500" height="2000">
+  <nav aria-label="Page">
+    <a href="#about">About</a><a href="#interests">Interests</a><a href="#collection">Collection</a><a href="#socials">Socials</a>
+  </nav>
+  <div class="hero-in">
+    <figure class="poster">
+      <p class="wanted">Wanted</p>
+      <img src="assets/photos/me-poster.jpg" alt="Mostafa smiling on a camel, with a pyramid behind" width="660" height="528">
+      <figcaption>
+        <span class="alive">Only alive</span>
+        <span class="who">Mostafa</span>
+        <!-- EDIT: your bounty -->
+        <span class="bounty"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M7 3v24M12 3v24M3 5h11c7 0 7 9 0 9H7h8c8 0 8 11 0 11H3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>500,000,000</span>
+      </figcaption>
+    </figure>
+    <div class="intro">
+      <h1>I'm Mostafa</h1>
+      <p>College student, soccer and basketball fan, and captain of a One Piece collection that's running out of shelf.</p>
+      <a class="btn" href="#collection">See the collection</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about" class="about">
+  <div class="wrap">
+    <div>
+      <h2>About me</h2>
+      <p>I'm into four things: soccer, basketball, anime and collecting. One Piece ties the last two together, so I built this page around it.</p>
+      <dl>
+        <!-- EDIT: replace the text inside each <dd> and delete class="todo" -->
+        <div><dt>College</dt><dd class="todo">Your college goes here</dd></div>
+        <div><dt>Studying</dt><dd class="todo">Your major goes here</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <img src="assets/photos/me-giza.jpg" alt="Mostafa riding a camel with a bright woven saddle, the pyramids of Giza behind" width="1050" height="1400" loading="lazy">
+      <figcaption>At the pyramids of Giza, Egypt</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="interests" class="interests">
+  <div class="wrap">
+    <h2>What I'm into</h2>
+    <!-- To use your own photo in the soccer or basketball panel, replace its <svg> with
+         <img src="assets/photos/your-photo.jpg" alt="what it shows"> -->
+    <div class="manga">
+      <article class="panel p1"><div>
+        <svg viewBox="0 0 700 380" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="A soccer ball flying into the net">
+          <rect width="700" height="380" fill="#1c74c9"/>
+          <g stroke="#fff" stroke-opacity=".5" stroke-width="2.5" fill="none"><path d="M335 40V380M369 40V380M403 40V380M437 40V380M471 40V380M505 40V380M539 40V380M573 40V380M607 40V380M641 40V380M675 40V380M308 66H700M308 100H700M308 134H700M308 168H700M308 202H700M308 236H700M308 270H700M308 304H700M308 338H700M308 372H700"/></g>
+          <path d="M700 32H300v348" fill="none" stroke="#fff" stroke-width="15"/>
+          <g fill="#ffd23c"><path d="M-20 400 405 118l22 30Z"/><path d="M60 420 440 190l22 40Z"/><path d="M-40 300 400 90l10 14Z"/></g>
+          <g transform="translate(500 172) scale(1.12)"><circle r="100" fill="#fff" stroke="#14110f" stroke-width="7"/><path d="M47 51L48 56L49 61L50 65L50 69L50 73L51 76M67 16L71 15L76 13L80 12L84 10L88 8L91 6M8 7L2 3L-4 -0L-10 -3L-16 -7L-21 -10L-27 -13M43 -11L43 -18L43 -24L43 -31L43 -37L43 -43L43 -49M10 45L5 49L-1 53L-6 56L-12 59L-17 62L-22 64M75 66L79 61L83 55L86 49L89 43L92 37L95 31M18 95L12 95L6 95L0 94L-6 93L-12 91L-18 89M91 -32L88 -37L84 -42L80 -47L76 -51L71 -55L67 -59M-27 -51L-21 -55L-16 -58L-10 -61L-4 -64L2 -67L8 -69M-59 5L-60 12L-60 19L-59 25L-59 32L-58 38L-57 44M-59 -56L-60 -60L-60 -65L-59 -69L-59 -72L-58 -76L-57 -78M-79 -21L-83 -19L-87 -17L-90 -15L-93 -13L-95 -11L-97 -8M10 -92L5 -94L-1 -95L-6 -96L-12 -97L-17 -97L-22 -96M-75 57L-79 53L-83 49L-86 44L-89 40L-92 35L-95 30" fill="none" stroke="#14110f" stroke-width="4.5"/><path d="M43 -11L49 -4L56 3L62 10L67 16L63 26L58 35L52 43L47 51L38 51L29 49L20 48L10 45L10 36L9 27L9 17L8 7L17 2L26 -2L34 -7ZM22 97L22 98L21 98L19 97L18 95L27 92L35 87L43 82L51 76L57 75L64 73L70 70L75 66L71 70L67 74L63 78L59 81L50 86L41 91L32 95ZM100 9L99 14L98 20L97 26L95 31L95 25L94 19L93 13L91 6L92 -3L92 -13L92 -23L91 -32L93 -32L94 -32L95 -31L95 -31L98 -21L99 -11L100 -1ZM-59 -56L-52 -56L-44 -55L-36 -53L-27 -51L-27 -42L-28 -33L-27 -23L-27 -13L-36 -9L-44 -4L-52 1L-59 5L-65 -1L-71 -8L-76 -14L-79 -21L-76 -30L-71 -39L-65 -48ZM47 -86L52 -80L58 -74L63 -67L67 -59L62 -58L56 -55L49 -53L43 -49L34 -55L26 -60L17 -65L8 -69L9 -76L9 -82L10 -87L10 -92L20 -92L29 -91L38 -89ZM-75 57L-71 54L-67 52L-62 48L-57 44L-49 50L-40 55L-31 60L-22 64L-21 71L-21 78L-19 84L-18 89L-27 89L-35 88L-43 87L-51 84L-57 79L-64 72L-70 65ZM-75 -66L-71 -71L-66 -75L-61 -79L-55 -83L-46 -89L-37 -93L-28 -96L-19 -98L-20 -98L-21 -98L-21 -98L-22 -96L-31 -93L-40 -89L-49 -84L-57 -78L-62 -77L-67 -74L-71 -70ZM-97 -8L-98 1L-98 11L-97 21L-95 30L-95 31L-95 32L-95 32L-94 33L-97 24L-99 14L-100 4L-100 -7L-99 -13L-98 -20L-97 -26L-95 -31L-97 -26L-98 -20L-98 -14Z" fill="#14110f" stroke="#14110f" stroke-width="3" stroke-linejoin="round"/></g>
+        </svg>
+        <h3>Soccer</h3>
+      </div></article>
+      <article class="panel p2"><div>
+        <svg viewBox="0 0 560 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A basketball dropping toward the hoop">
+          <rect width="560" height="380" fill="#d3281c"/>
+          <g fill="#f04a2a"><path d="M330 120-80-40v90ZM330 120 60-60h110ZM330 120 300-60h100ZM330 120 520-60h120ZM330 120 640 60v90ZM330 120 640 250v110ZM330 120-80 170v110Z"/></g>
+          <g transform="translate(-8 34)" stroke="#fff" stroke-width="5" fill="none"><path d="m238 268 34 112m18-104 22 104m38-104-22 104m78-112-34 112M242 292l78 78m-28-94 74 80m-8-80-74 80m134-64-78 78"/></g>
+          <ellipse cx="322" cy="298" rx="100" ry="17" fill="none" stroke="#14110f" stroke-width="17"/><ellipse cx="322" cy="298" rx="100" ry="17" fill="none" stroke="#ffd23c" stroke-width="9"/>
+          <g transform="translate(322 182) rotate(-24) scale(.76)" stroke="#14110f" fill="none" stroke-width="6"><circle r="88" fill="#f58a1f" stroke-width="7"/><path d="M-88 0H88M0-88V88M-62-62C-18-30-18 30-62 62M62-62C18-30 18 30 62 62"/></g>
+          <path d="M222 298a100 17 0 0 0 200 0" fill="none" stroke="#14110f" stroke-width="17"/><path d="M222 298a100 17 0 0 0 200 0" fill="none" stroke="#ffd23c" stroke-width="9"/>
+        </svg>
+        <h3>Basketball</h3>
+      </div></article>
+      <article class="panel p3"><div>
+        <img src="assets/photos/funko-wall.jpg" alt="A shelf of One Piece Funko Pops around a Weekly Shonen Jump issue" width="1050" height="1400" loading="lazy">
+        <h3>Collecting</h3>
+      </div></article>
+      <article class="panel p4"><div>
+        <img src="assets/photos/action-figures.jpg" alt="Anime action figures including Naruto, Killua, Luffy, Kenshin, Zoro and Ace" width="1400" height="1050" loading="lazy">
+        <h3>Anime</h3>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section id="collection" class="collection">
+  <div class="wrap">
+    <h2>The treasure</h2>
+    <p>Tap a photo to see it full size.</p>
+    <div class="shelf">
+      <figure><button type="button"><img src="assets/photos/brothers-shelf.jpg" alt="Ace, Sabo and Luffy figures standing together on a black shelf" width="1400" height="918" loading="lazy"></button><figcaption><b>The three brothers</b> Ace, Sabo and Luffy, with Gear Five along for the ride.</figcaption></figure>
+      <figure><button type="button"><img src="assets/photos/action-figures.jpg" alt="Ten posed anime action figures on top of Funko boxes" width="1400" height="1050" loading="lazy"></button><figcaption><b>The crossover crew</b> Yusuke, Naruto, Killua and Kenshin join Luffy, Zoro and Ace.</figcaption></figure>
+      <figure class="tall"><button type="button"><img src="assets/photos/funko-wall.jpg" alt="Stacked One Piece Funko Pops, with Shanks and Zoro in front of their wanted posters" width="1050" height="1400" loading="lazy"></button><figcaption><b>The Pop wall</b> Oden, Rayleigh, Law, Ace, Franky, a Gear Five chase, and Shanks and Zoro with their own wanted posters.</figcaption></figure>
+      <figure class="tall"><button type="button"><img src="assets/photos/jump-and-pops.jpg" alt="Boxed Whitebeard and Gol D. Roger Pops above a Weekly Shonen Jump and an East Blue manga volume" width="1050" height="1400" loading="lazy"></button><figcaption><b>Legends and paper</b> Whitebeard, Gol D. Roger, Weekly Shonen Jump No. 39 and an East Blue volume.</figcaption></figure>
+      <figure class="tall"><button type="button"><img src="assets/photos/lego-merry.jpg" alt="A brick-built Going Merry ship beside a brick-built Tony Tony Chopper" width="1050" height="1400" loading="lazy"></button><figcaption><b>Built brick by brick</b> The Going Merry and Tony Tony Chopper.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="socials" class="socials">
+  <div class="wrap">
+    <h2>Join my crew</h2>
+    <ul>
+      <li><a href="https://github.com/mostafapng"><span>GitHub</span><b>mostafapng</b></a></li>
+      <!-- EDIT: copy the GitHub line above for each of these, with your link and handle -->
+      <li class="todo"><span>Instagram</span><b>Your handle goes here</b></li>
+      <li class="todo"><span>LinkedIn</span><b>Your profile goes here</b></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>I also made <a href="https://logposeproject.vercel.app">Poneglyph</a>, a One Piece episode companion with a crew-building game.</p>
+  <p>Fan-made. One Piece belongs to Eiichiro Oda and Shueisha.</p>
+</div></footer>
+
+<dialog aria-label="Photo"><img alt=""><p></p><div><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><button type="button" data-close>Close</button></div></dialog>
+</body>
+</html>
