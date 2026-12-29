@@ -29,7 +29,7 @@ All episode summaries, movie summaries, and the local question helper work **wit
 
 - A redesigned home page with a Straw Hat wanted-poster wall and a Crew Builder section.
 - A **Crew Builder** game at `/crew.html`: spin a draft wheel for each of 11 roles (Captain, Fighter, Conqueror's Haki, Devil Fruit User, Navigator, Cook, Doctor, Sniper, Shipwright, Musician, Archaeologist), keep 1 of 3 random characters from 56, see your crew's combined bounty, then battle a randomly assembled rival crew role by role. Every character has a picture (loaded from MyAnimeList's image server; the game falls back to initials if a picture can't load). Includes rotating motivational One Piece quotes. Runs entirely in the browser.
-- A personal **portfolio** at `/portfolio.html`: about me, interests, collection photos and socials. Search `web/portfolio.html` for `EDIT` to find the text to fill in; photos live in `web/photos`.
+- A personal **portfolio** at `/portfolio.html`: college, interests, collection photos, a ship mini game, a favourite-anime question and socials. Photos live in `web/photos`. Question answers and high scores stay in the visitor's browser.
 - **All 1,156 bundled episode summaries**, available without an external episode service.
 - Original English notes for episodes 1–3; English translations/adaptations of Spanish source synopses for 4–1156, with the Spanish originals available for reference.
 - A **watched-episode limit** checked on the server for every recap/chat request.

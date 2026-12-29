@@ -5,4 +5,4 @@ Pirata One (Rodrigo Fuenzalida) and IM FELL English (Igino Marini) were download
 - https://github.com/google/fonts/tree/main/ofl/pirataone
 - https://github.com/google/fonts/tree/main/ofl/imfellenglish
 
-The portfolio page also uses Bowlby One, Holtwood One SC and Figtree (latin subsets), taken from the `@fontsource` npm packages. Their SIL Open Font Licenses are beside them too.
+The portfolio page also uses Holtwood One SC and Figtree (latin subsets), taken from the `@fontsource` npm packages. Their SIL Open Font Licenses are beside them too.
